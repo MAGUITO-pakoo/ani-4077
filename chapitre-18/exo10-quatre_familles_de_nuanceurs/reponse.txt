@@ -1,0 +1,8 @@
+Ce que mesure le cas favorable :
+Dans le scénario A, les quatre matériaux partagent le même nuanceur et la même texture, donc il n'y a qu'un nuanceur et qu'une texture dans les trois ordres : 4 changements de matériau, 1 nuanceur, 1 texture, que je trie ou non. Il ne prouvait rien : il mesure seulement le prix des changements de matériau, et ne dit rien sur ce qui se passe dès que les nuanceurs diffèrent.
+
+Ce que changent les familles :
+Dans le scénario C, sans tri je compte 7 changements de matériau, 7 de nuanceur et 7 de texture. Trié par matériau, 4, 4 et 4 : le nuanceur ne bouge pas parce que les matériaux 0 et 2 d'une part, 1 et 3 de l'autre ne se suivent pas. Avec la clé nuanceur, je tombe à 4 matériaux, 2 nuanceurs et 4 textures : les deux matériaux au nuanceur 0 se suivent, puis les deux du nuanceur 1. Trier par matériau ne regroupe donc les nuanceurs que si les numéros suivent les familles.
+
+La cle de tri que je choisis :
+Pour une scène de cent matériaux, je garde le monde avant l'interface, puis le nuanceur, puis le matériau, parce que changer de programme coûte le plus cher. Ce que je sacrifie : les textures, qui ne sont pas regroupées (4 changements dans le scénario C, comme avec la clé matériau), et le fait que l'ordre de soumission change, ce qui compte pour les objets transparents.

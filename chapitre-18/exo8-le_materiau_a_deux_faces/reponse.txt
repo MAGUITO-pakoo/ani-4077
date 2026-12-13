@@ -1,0 +1,8 @@
+La voie que je choisis :
+Je choisis un état de commande, porté par le matériau : un matériau DEUX dit simplement « garde les dos », et l'interface règle l'état avant de dessiner l'objet. Dans mon scénario C, le dessin dans l'ordre donné coûte 6 bascules, mais une bascule n'est qu'un seul changement d'état, et le tri ramène le tout à 1 bascule seulement. Dans le scénario A c'est 3 bascules, puis 1 après tri. Pour une feuille ou un drapeau, c'est l'option la plus légère.
+
+Ce que coute l'autre voie :
+Avec une description de passe, chaque suite de triangles au même réglage devient une passe : 6 passes dans le scénario C et 4 dans le A, alors qu'un état de commande ne fait que changer une valeur au milieu d'une passe. Une passe est beaucoup plus lourde qu'un changement d'état. Le tri aide les deux voies, il ramène C à 2 passes et A à 2 passes, mais il déplace les objets, ce qui change le dessin si deux objets se recouvrent, et il faut donc garder l'ordre à réglage égal.
+
+Ce que l'interface ne doit pas savoir :
+Le matériau dit seulement UNE ou DEUX faces, c'est une intention. Comment OpenGL l'obtient (activer ou non l'élimination des faces, quel côté est l'avant, quelle orientation des sommets) ne regarde que la couche OpenGL. L'interface ne doit donc connaître ni GL_CULL_FACE, ni glCullFace, ni glFrontFace : si je change de bibliothèque, seul le traducteur change, pas les matériaux.

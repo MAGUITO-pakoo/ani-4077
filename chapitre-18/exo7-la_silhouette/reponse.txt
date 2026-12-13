@@ -1,0 +1,8 @@
+Ce qui ne change pas :
+Dans le scénario A, le contour est exactement le même avec et sans carte de normales : CONTOUR 5 5 7, donc 5 rayons touchent la sphère dans les deux cas. Ce qui bouge, c'est la lumière : au rayon x = -0.70 je passe de 0.036 sans relief à 0.646 avec, et à x = -0.35 de 0.504 à 0.056. L'écart maximum est de 0.610. La forme reste la même, seul l'éclairage de l'intérieur change.
+
+Pourquoi le contour reste le meme :
+Parce que mon test de contact ne regarde que la géométrie, |x| <= R, et ne touche jamais à la carte. La carte ne sert qu'après, pour pencher la normale et calculer la lumière, elle ne déplace aucun point. Seule une vraie géométrie déplacée change la silhouette : dans le scénario A elle touche 7 rayons au lieu de 5, les deux rayons x = -1.05 et x = 1.05 passent de VIDE à BORD, parce que la sphère déborde de h = 0.2.
+
+Ma phrase pour un artiste :
+Une carte de normales peut faire croire à des bosses quand on regarde l'objet de face, mais jamais changer sa silhouette : si les bosses doivent dépasser du bord, il faut les modéliser pour de vrai.
