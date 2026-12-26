@@ -1,0 +1,8 @@
+Ce que le groupe epargne :
+Dans le scénario A, le groupe est en x = 20, loin du plan qui garde x <= 10 : un seul test le coupe, et ses trois objets (x = 18, 20 et 22) sont coupés sans être testés. À plat je fais 5 tests, en hiérarchique 3 : le groupe, plus les deux objets isolés. L'économie est de 2 tests, 3 objets épargnés, et les objets visibles sont les mêmes dans les deux parcours (2).
+
+Quand le test du groupe est inutile :
+Quand le groupe est toujours dans le champ, son test ne coupe rien. Dans le scénario B, la sphère du groupe est entièrement visible, donc je teste le groupe puis ses trois objets : 4 tests contre 3 à plat, ECONOMIE -1, aucun objet épargné. Dans le scénario C c'est pareil pour le grand groupe, qui chevauche les plans : il coûte un test et n'épargne rien, seul le petit groupe (-6, -6) en épargne deux, d'où 6 tests contre 6 et ECONOMIE 0.
+
+Mon choix pour le manege :
+Si le manège reste au centre de l'écran, je ne testerais pas sa sphère, parce qu'elle sera toujours visible : ce serait un test de plus à chaque image, comme dans mon scénario B. Je testerais la sphère seulement si le manège peut sortir du champ, par exemple s'il est sur le côté de la scène ou si la caméra tourne autour : là, un seul test peut épargner les trente objets d'un coup.

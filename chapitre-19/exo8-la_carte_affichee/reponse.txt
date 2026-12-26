@@ -1,0 +1,8 @@
+Ce que montre la vignette :
+Un chiffre sombre, proche de 0, est un point proche de la lumière, un chiffre clair est un point loin d'elle. Dans le scénario A, le sol est le 9 qui remplit presque tout (50 texels sur 64), et on voit les trois boîtes : 3 pour la plus haute (hauteur 7, un seul texel), 5 pour la boîte de hauteur 4 (4 texels) et 7 pour celle de hauteur 2 (9 texels). Plus une boîte est haute, plus son chiffre est petit.
+
+Les objets qui manquent :
+Dans le scénario B, deux boîtes sur quatre n'apparaissent pas (OBJETS VUS 2 SUR 4). La troisième, x de 4 à 6, est hors du volume éclairé, qui ne va que de -3 à 3 : elle ne laisse aucune trace dans la carte, donc aucune ombre. La quatrième a une hauteur de 13, au-dessus de la lumière qui est à 12 : je l'ignore, comme la carte le ferait. Les boîtes de hauteur 3 et 8 sont bien là, la première partiellement cachée sous la seconde, avec ses chiffres 7 et 3.
+
+Pourquoi avant le premier bogue :
+Parce que je dois regarder la carte avant de toucher au biais. Si une ombre n'apparaît pas, ce n'est pas un problème de biais, et la vignette le dit tout de suite : une carte qui ne contient que des 9 est une carte vide, une boîte absente est un volume mal réglé. Elle aurait aussi montré le premier bogue du chapitre, l'écran noir : toute la scène dessinée dans la carte d'ombre, qui se serait remplie d'objets alors que la fenêtre restait noire.

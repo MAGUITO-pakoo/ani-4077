@@ -1,0 +1,8 @@
+Ce que rapporte l'elimination des cubes :
+Presque rien par objet. Dans le scénario A, un cube coûte 3012 ns par dessin, dont 12 ns seulement de triangles : la part des triangles est de 0 %, c'est le coût fixe du dessin qui domine. Je retire 616 cubes sur 961 et je gagne 1 855 392 ns, soit environ 1,9 ms, rien que sur le coût fixe. Le manège, lui, est toujours visible : gain de 0, quel que soit son poids.
+
+Ce que rapporte celle des spheres :
+Beaucoup plus, à nombre d'objets égal. Dans le scénario B, la sphère du damier a 5120 triangles (2 x 64 x 40), son dessin coûte 8120 ns et les triangles en font 63 %. Avec les mêmes 616 objets retirés, le gain passe à 5 001 920 ns, environ 5 ms, soit 2,7 fois plus que pour les cubes. L'élimination rapporte peu quand l'objet est léger, et quand presque tout est visible, comme le manège. Mais attention : ce sont des hypothèses de modèle, il ignore le tri, les changements d'état et le coût du test lui-même.
+
+Ce que je mesurerais sur une vraie carte :
+Je mesurerais le temps GPU d'une image avec et sans élimination, sur la même scène de cubes puis de sphères, avec une requête de temps OpenGL (GL_TIME_ELAPSED) et un outil de capture comme RenderDoc ou Nsight pour voir le temps de chaque dessin. Si le gain sur les sphères est bien de l'ordre de 2 à 3 fois celui sur les cubes, le modèle tient. Si les deux sont proches, c'est que le coût fixe du dessin ou le processeur domine, et le modèle est démenti.

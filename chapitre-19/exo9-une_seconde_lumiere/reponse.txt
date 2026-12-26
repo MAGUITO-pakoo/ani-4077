@@ -1,0 +1,8 @@
+Ce que coute une lumiere :
+Chaque lumière qui projette une ombre ajoute une passe, une carte en mémoire et un dessin par objet du monde. Dans le scénario A, la seconde carte de 1024 de côté ajoute 1 passe, 5 dessins et 4 194 304 octets (1024 x 1024 x 4), en plus des 16 777 216 octets de la première. Au total j'ai 3 passes, 17 dessins dont 10 pour les ombres, et 20 971 520 octets. Les ombres représentent donc plus de la moitié des dessins de l'image.
+
+Pourquoi limiter les lumieres :
+Parce que le coût monte avec chaque lumière : une lumière de plus, c'est une passe de plus sur toute la scène et une carte de plus. Avec dix lumières à 2048 de côté, les cartes seules prendraient 160 Mo, et on dessinerait la scène onze fois. C'est pour cela que les moteurs ne laissent projeter des ombres qu'à quelques lumières, les autres éclairent sans ombre.
+
+Quand la cle ment :
+La clé CIBLE retient le numéro de la cible, la clé COULEUR l'identifiant de sa couleur, et une carte d'ombre n'a pas de couleur : son identifiant vaut 0, comme celui de la fenêtre. Dans A, la dernière passe avant l'écran est une carte d'ombre : le cache vaut 0, la passe d'écran croit qu'elle est déjà dans la fenêtre, ne la lie pas, et dessine dans la carte 2 : FAUX. Dans B, la passe juste avant l'écran est une cible couleur, d'identifiant 103 : le cache n'est pas 0, la fenêtre est liée, et le verdict est JUSTE. C'est l'ordre des passes qui sauve la clé, pas la clé elle-même.

@@ -1,0 +1,8 @@
+Un biais trop petit :
+Avec un biais nul ou presque, des fragments au soleil se retrouvent à l'ombre : c'est l'acné. Dans le scénario A, avec le biais 0, deux fragments sont touchés, le premier (z 0.6 contre 0.5998 dans la carte) et le cinquième (0.4 contre 0.3995) : ils se comparent à leur propre profondeur, arrondie par la carte. Dans le scénario B, avec 0.0001 j'ai 2 fragments d'acné, et avec 0.001 il en reste 1, celui du mur tourné vers le côté, qui demande plus de biais que les autres. Au pied d'un objet posé sur le sol, ça donne des rayures sombres sur le sol.
+
+Un biais juste :
+0.002 dans A donne 6 justes sur 6, et 0.004 dans B 5 justes sur 5, sans acné ni décollement. Ces deux biais sont différents parce que la pente ne l'est pas : le fragment du mur penché (B, deuxième ligne) a besoin de plus de biais que le sol vu de face, puisqu'un texel couvre une plage de profondeur bien plus large quand la surface est presque parallèle aux rayons. Le biais effectif suit donc la pente, 0.35 fois b de face et jusqu'à 2 fois b de dos.
+
+Un biais trop grand :
+Avec 0.05 dans A, l'acné disparaît mais j'ai 2 fragments en peter-panning : le quatrième (z 0.6 contre 0.59 dans la carte) et le sixième (0.5 contre 0.45), qui sont à l'ombre mais déclarés au soleil. Dans B, 0.02 en donne un, le troisième, à 0.52 contre 0.512. L'ombre se détache du pied de l'objet : une bande éclairée apparaît entre l'objet et son ombre, et l'objet a l'air de flotter.

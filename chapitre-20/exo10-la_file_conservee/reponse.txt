@@ -1,0 +1,8 @@
+Ce que gagne la file conservee :
+Quand peu de clés changent, elle gagne beaucoup. Dans le scénario A, une seule clé bouge entre les deux images (70 devient 75), et la file conservée est déjà triée : 0 déplacement et 7 comparaisons, juste une par élément, contre 15 déplacements et 20 comparaisons pour la file reconstruite. Pour 8 objets le pire cas serait 28 déplacements.
+
+Quand elle perd :
+Quand les clés changent beaucoup. Dans le scénario B, l'ordre de l'image 2 est exactement l'inverse de celui de l'image 1 : la file reconstruite est déjà triée (0 déplacement, 5 comparaisons), alors que la file conservée part de l'ordre de l'image 1 et fait 15 déplacements et 15 comparaisons, le pire cas (PIRE 15). Dans le scénario C, une seule clé change mais elle passe de 40 à 5, tout au fond de la file, ce qui coûte 6 déplacements. La file conservée n'est pas toujours meilleure.
+
+Ce que je dis d'une camera qui tourne :
+Je pense que l'argument ne tient pas si la caméra tourne à chaque image. La profondeur de presque tous les objets change, donc beaucoup de clés changent d'une image à l'autre, et la file conservée n'est plus presque triée : elle peut être aussi mauvaise que dans mon scénario B. Elle ne reste intéressante que si l'espace et le matériau, qui ne dépendent pas de la caméra, sont dans les poids forts de la clé : seuls les objets d'un même matériau se réordonnent. Mais je le vérifierais en mesurant les déplacements avant de m'y fier.
