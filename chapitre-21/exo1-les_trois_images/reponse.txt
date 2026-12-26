@@ -1,0 +1,8 @@
+Ce que change la passe :
+Elle expose, comprime et assombrit les bords. Dans le scénario A, le pixel du centre passe de 20 80 90 (BRUT) à 22 70 76 (SANS) : l'exposition de 1.2 éclaircit un peu le sombre, mais Reinhard comprime les valeurs plus hautes, donc le vert et le bleu baissent. Le blanc 255 255 255 ne sort qu'à 139, parce que Reinhard n'atteint jamais 1. Le même pixel 20 80 90 en (0, 0) donne 11 35 38, environ moitié moins : c'est la vignette. Dans B, le coin (639, 0) tombe à 1 1 0, presque noir, avec une force de 0.5.
+
+Ce que change la conversion :
+Elle éclaircit surtout les tons moyens et sombres. Au centre de A, 22 70 76 devient 84 141 147 avec la puissance 1 / 2.2, et dans B le gris sombre 20 20 20 devient 62 62 62. Les extrêmes bougent peu : le noir reste 0, et le blanc passe de 139 à 194 seulement. C'est la courbe que l'écran attend et qui lui rend la lumière calculée en linéaire.
+
+La bonne image :
+La troisième, AVEC. La scène est calculée en linéaire et l'écran attend une courbe sRGB : sans la conversion, tout paraît trop sombre et écrasé, comme le SANS du pixel 70 au lieu de 141. BRUT n'a même pas de mappage de tons. SANS paraît plausible et reste fausse, et c'est ce qui la rend dangereuse.

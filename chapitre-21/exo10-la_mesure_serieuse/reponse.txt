@@ -1,0 +1,8 @@
+Pourquoi ecarter les premieres :
+Parce que la première image chauffe : le pilote compile, les textures se chargent, les caches sont vides. Dans mes séries du scénario A, les trois premiers temps sont 48.20, 31.10 et 19.40, alors que le régime stable est autour de 16.6 ms. Si je les gardais, ils tireraient la mesure vers le haut sans rien dire de la scène. J'en écarte donc trois et je garde les huit suivants.
+
+Pourquoi la mediane :
+Parce qu'elle résiste à une saccade, alors que la moyenne ne résiste pas. Dans la première série du scénario B, un seul temps de 33.50 apparaît parmi des valeurs autour de 16.3 : le maximum passe à 33.50, la moyenne des huit gardées monte à 18.44, mais la médiane reste à 16.350. Une image isolée qui saccade change le maximum, presque jamais la médiane.
+
+Ma mediane est-elle stable :
+Dans le scénario A, oui : les médianes sont 16.650, 16.750 et 16.650, l'écart est de 0.100 ms, et STABLE OUI. Dans le scénario B, non : le lancement 2 n'a que deux temps, tous écartés, donc il n'a pas de médiane, et les deux autres sont à 16.350 et 20.100. L'écart de 3.750 ms dépasse largement le seuil : 3.750 × 20 = 75, bien au-dessus de la plus petite médiane, 16.350. DERNIERE m'aurait trompé : dans A elle donne 16.20 puis 17.00, donc un écart de 0.80 ms qui n'existe pas, alors que les médianes diffèrent de 0.10. Dans B la première série finit à 16.10 et cache la saccade de 33.50.

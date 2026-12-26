@@ -1,0 +1,8 @@
+Ce que coute le flou :
+Chaque passe de flou ajoute une passe à l'image, mais pas de cible de plus : dès le premier flou j'ai deux cibles réduites, et elles se renvoient l'image. Dans le scénario A, à d = 4, passer de F = 0 à F = 2 ajoute 2 passes (de 3 à 5) et une seule cible réduite, soit 518 400 octets, de 12 960 000 à 13 478 400. Le surcoût passe de 4 % à 8 %. Les passes de flou en plus, F = 4 dans le scénario B, ne changent donc pas la mémoire, seulement le temps.
+
+Pourquoi une cible reduite :
+Parce que le flou n'a pas besoin de la pleine résolution : un halo est flou de toute façon, et le facteur d réduit les deux côtés, donc la mémoire baisse comme d × d. Dans B, avec d = 2 et F = 4 je suis à 3 072 000 octets, surcoût de 33 %, alors qu'avec d = 1 (pleine résolution) j'arrive à 5 376 000 octets, surcoût de 133 % : les cibles réduites sont quatre fois plus petites et le flou travaille sur quatre fois moins de pixels. Le cas 3 par 3 avec d = 4 montre le plancher d'une cible de 1 sur 1.
+
+Sur un mobile :
+Je garderais d = 4 avec F = 2 : 5 passes et seulement 8 % de mémoire en plus (A, deuxième ligne). Sur un mobile, chaque passe vers une autre cible oblige à vider les tuiles vers la mémoire, donc je veux le moins de passes possible, et F = 2 est le minimum pour un flou. Je garderais le facteur 4, plus rapide et moins gourmand en mémoire que 2 ou 1, quitte à avoir un halo moins précis.
